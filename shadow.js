@@ -3,15 +3,35 @@
 	if (!desc) return;
 	const { get, set } = desc;
 	const nativeAttachShadow = Element.prototype.attachShadow;
+	const Sheet = CSSStyleSheet;
+	const replaceSync = CSSStyleSheet.prototype.replaceSync;
+
+	const ATTR = 'data-obliterate-curves';
+	const RULES = '@layer obliterate-curves { :host, *, ::before, ::after { border-radius: 0 !important; } }';
 
 	let sheet;
+	let applied;
+
+	function sync() {
+		if (!sheet) return;
+		const text = document.documentElement?.getAttribute(ATTR) === 'off' ? '' : RULES;
+		if (text !== applied) {
+			replaceSync.call(sheet, text);
+			applied = text;
+		}
+	}
+
 	const getSheet = () => {
 		if (!sheet) {
-			sheet = new CSSStyleSheet();
-			sheet.replaceSync('@layer obliterate-curves { :host, *, ::before, ::after { border-radius: 0 !important; } }');
+			sheet = new Sheet();
+			sync();
 		}
 		return sheet;
 	};
+
+	if (document.documentElement) {
+		new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: [ATTR] });
+	}
 
 	function adopt(root, value) {
 		let sheets;

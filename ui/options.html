@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Obliterate Curves settings</title>
+	<link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+	<main>
+		<header class="brand">
+			<img src="../icons/logo_48.png" alt="" width="44" height="44">
+			<div>
+				<h1>Obliterate Curves</h1>
+				<p class="muted">Removes rounded corners from the web.</p>
+			</div>
+		</header>
+
+		<section class="card">
+			<label class="row">
+				<span class="row-text">
+					<strong>Obliterate curves</strong>
+					<span class="muted">Turn off to pause on every site.</span>
+				</span>
+				<span class="switch">
+					<input type="checkbox" id="enabled" role="switch">
+					<span></span>
+				</span>
+			</label>
+		</section>
+
+		<section class="card">
+			<h2>Where</h2>
+			<label class="choice">
+				<input type="radio" name="mode" value="everywhere">
+				<span>Every site, except the ones I turn off</span>
+			</label>
+			<label class="choice">
+				<input type="radio" name="mode" value="listed">
+				<span>Only the sites I turn on</span>
+			</label>
+		</section>
+
+		<section class="card">
+			<h2 id="list-title"></h2>
+			<p class="muted" id="list-help"></p>
+			<form class="add" id="add-form" novalidate>
+				<input type="text" id="add-input" placeholder="example.com" aria-label="Website address"
+					autocomplete="off" autocapitalize="off" spellcheck="false">
+				<button class="button" type="submit">Add</button>
+			</form>
+			<p class="error" id="add-error" role="alert" hidden></p>
+			<ul class="sites" id="sites"></ul>
+			<p class="empty" id="empty" hidden></p>
+		</section>
+
+		<section class="card">
+			<h2>Keyboard shortcut</h2>
+			<div class="shortcut">
+				<p><kbd id="shortcut">Not set</kbd> switches the current site on or off.</p>
+				<button class="button secondary" type="button" id="change-shortcut">Change</button>
+			</div>
+		</section>
+	</main>
+
+	<script src="../common.js"></script>
+	<script src="options.js"></script>
+</body>
+</html>

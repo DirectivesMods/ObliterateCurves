@@ -1,5 +1,8 @@
 @layer obliterate-curves {
-	*, ::before, ::after {
+	:root:not([data-obliterate-curves="off"]),
+	:root:not([data-obliterate-curves="off"]) *,
+	:root:not([data-obliterate-curves="off"]) ::before,
+	:root:not([data-obliterate-curves="off"]) ::after {
 		border-radius: 0 !important;
 	}
 }

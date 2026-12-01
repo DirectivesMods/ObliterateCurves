@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Obliterate Curves</title>
+	<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+	<header>
+		<img src="../icons/logo_32.png" alt="" width="20" height="20">
+		<h1>Obliterate Curves</h1>
+		<label class="switch" title="On or off for every site">
+			<input type="checkbox" id="enabled" role="switch" aria-label="Obliterate curves on every site">
+			<span></span>
+		</label>
+	</header>
+
+	<label class="site" id="site" hidden>
+		<img id="site-icon" src="../icons/ignoreSiteIconsOK.png" alt="">
+		<span class="site-text">
+			<span class="site-name" id="site-name"></span>
+			<span class="site-status" id="site-status"></span>
+		</span>
+		<span class="switch">
+			<input type="checkbox" id="site-toggle" role="switch">
+			<span></span>
+		</span>
+	</label>
+
+	<p class="unsupported" id="unsupported" hidden>Your browser doesn't let extensions change this page.</p>
+
+	<footer>
+		<span id="shortcut"></span>
+		<button type="button" class="link" id="open-options">Settings</button>
+	</footer>
+
+	<script src="../common.js"></script>
+	<script src="popup.js"></script>
+</body>
+</html>
